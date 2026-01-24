@@ -32,20 +32,6 @@ PhD Researcher at Soonchunhyang University specializing in **AI Security**, **Ag
 - Automotive AI security
 - Edge AI in resource-constrained environments
 
-## 🛠️ Tech Stack
-**AI/ML**: PyTorch, Hugging Face, LangGraph, LangChain  
-**Languages**: Python, C++ (Inference), Rust (Basic)  
-**Infrastructure**: AWS, Docker, FastAPI, SQLAlchemy, pgvector  
-**Domains**: Automotive Security (CAN IDS), Edge AI, Multi-Agent Systems
-
-## 🏆 Highlights
-- **1260x efficiency**: L-CNN for vehicular safety (3.3K params, 99% accuracy)
-- **Zero-shot generalization**: MobileBERT across vehicle types without retraining
-- **5+ publications**: IEEE, ScienceDirect, MDPI
-
-## 📫 Connect
-LinkedIn: [linkedin.com/in/arupreza](https://www.linkedin.com/in/arupreza/)
-
 ---
 
 **Seeking**: Postdoc/Senior R&D roles in Secure Autonomous Systems, Enterprise Agentic AI, and Edge LLM Deployment
