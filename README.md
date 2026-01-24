@@ -9,26 +9,68 @@
 
 ---
 
-- 🔭 **Current Focus**:  
-  - I’m working on **Driving Sentiment Detection** to enhance vehicle safety and user experience.  
-  - I’m also exploring **Agentic AI systems** with reasoning, planning, and tool-use capabilities.  
+## 🚀 About Me
 
-- 🌱 **Learning Goals**:  
-  - Deep diving into **Large Language Models (LLM)**, **LangChain**, **Hugging Face**, and **MLOps** to build scalable and efficient AI systems.  
-  - Applying **Reinforcement Learning with Human Feedback (RLHF)** to align LLMs with human values and preferences.  
-  - Experimenting with **multi-agent frameworks** and **Constitutional AI** for safer, interpretable AI systems.  
-  - Enhancing model **deployment strategies** for scalability and reliability.  
+I'm a PhD Researcher in Software Convergence at Soonchunhyang University, specializing in **AI Security**, **Agentic AI**, and **LLMs**. My work focuses on building lightweight, resilient deep learning architectures and fine-tuning specialized models for industrial edge environments and automotive safety.
 
-- 👯 **Collaboration Interests**:  
-  - Open to collaborations in **LLM projects**, **Generative AI applications**.  
+---
 
-- 🤝 **Key Skills Gained**:  
-  - Building advanced **Generative AI applications** with LangChain and Hugging Face.  
-  - Designing **Retrieval-Augmented Generation (RAG)** pipelines for enhanced performance.  
-  - Customizing and fine-tuning Hugging Face models for **domain-specific use cases**.  
-  - Developing **Agentic AI systems** with reasoning, planning, and tool-use capabilities.  
-  - Implementing **MLOps pipelines** for AI system deployment, monitoring, and optimization.  
-  - Utilizing tools like **Docker**, **MLflow**, and **AWS** for continuous integration and delivery (CI/CD) in AI workflows.  
+## 🔭 Current Focus
+- **Driving Sentiment Detection** for enhanced vehicle safety and user experience
+- **Agentic AI systems** with reasoning, planning, and tool-use capabilities
+- **Zero-shot anomaly detection** for automotive security (CAN/CAN-FD/CAN-XL)
+
+## 🌱 Learning & Research
+- **LLM Fine-Tuning & Optimization**: RLHF (DPO/PPO/GRPO), domain-specific customization
+- **Multi-Agent Frameworks**: LangGraph, LangChain for enterprise-scale reasoning systems
+- **MLOps & Deployment**: Docker, AWS (EC2/S3/ECR), FastAPI for scalable AI systems
+- **RAG Pipelines**: pgvector, SQLAlchemy for retrieval-augmented generation
+
+## 👯 Collaboration Interests
+Open to collaborations in:
+- **LLM projects** (fine-tuning, optimization, deployment)
+- **Agentic AI applications** (multi-agent systems, reasoning architectures)
+- **Automotive AI security** (IDS, anomaly detection)
+- **Edge AI deployment** (resource-constrained environments)
+
+## 🛠️ Core Technical Skills
+
+**Agentic AI & LLMs**
+- LangGraph, LangChain, Multi-Agent Systems
+- RAG, RLHF (DPO/PPO/GRPO)
+- Hugging Face (model customization & fine-tuning)
+
+**Automotive Security**
+- CAN/CAN-FD/CAN-XL IDS
+- Information Fusion, Data Generalization
+- Zero-shot temporal learning
+
+**Edge AI**
+- Lightweight CNNs, Model Compression
+- Raspberry Pi, NVIDIA Jetson deployment
+
+**MLOps & Infrastructure**
+- Python, C++ (Model Inference), Rust (Basic)
+- PyTorch, AWS, Docker, FastAPI
+- SQLAlchemy, pgvector
+
+## 🏆 Key Achievements
+- **1260x efficiency gain**: Lightweight L-CNN for vehicular safety & security (3.3K params, 99% accuracy)
+- **Zero-shot generalization**: MobileBERT framework across ICEV/EV/HEV without retraining
+- **Enterprise-scale MoE**: Stratum-MoE agentic system with LangGraph
+- **5+ publications**: IEEE, ScienceDirect, MDPI (IDS, Federated Learning, In-Vehicle Network Safety and Security)
+
+## 📫 Let's Connect
+- 💼 LinkedIn: [linkedin.com/in/arupreza](https://www.linkedin.com/in/arupreza/)
+- 📧 Email: [your-email]
+- 🌐 Portfolio: [your-website] *(if applicable)*
+
+---
+
+**Currently seeking Postdoctoral Research or Senior R&D Engineer positions in:**
+1. Advancing Autonomous Systems through Secure AI
+2. Developing Reasoning-Capable Agentic Architectures for Enterprise Scale
+3. Fine-Tuning Specialized Models & Deploying High-Performance LLMs in Resource-Constrained Environments
 
 - 📝 **Publications**:  
   Explore my research articles on [Google Scholar](https://scholar.google.com/citations?user=x54whxoAAAAJ&hl=en) or [ResearchGate](https://www.researchgate.net/profile/Md-Islam-1381).
