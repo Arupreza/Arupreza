@@ -11,67 +11,44 @@
 
 ## 🚀 About Me
 
-I'm a PhD Researcher in Software Convergence at Soonchunhyang University, specializing in **AI Security**, **Agentic AI**, and **LLMs**. My work focuses on building lightweight, resilient deep learning architectures and fine-tuning specialized models for industrial edge environments and automotive safety.
+PhD Researcher at Soonchunhyang University specializing in **AI Security**, **Agentic AI**, and **LLMs**. Building lightweight, resilient deep learning architectures for automotive safety and industrial edge environments.
 
 ---
 
 ## 🔭 Current Focus
-- **Driving Sentiment Detection** for enhanced vehicle safety and user experience
-- **Agentic AI systems** with reasoning, planning, and tool-use capabilities
+- **Driving Sentiment Detection** for vehicle safety
+- **Agentic AI systems** with reasoning and planning capabilities
 - **Zero-shot anomaly detection** for automotive security (CAN/CAN-FD/CAN-XL)
 
-## 🌱 Learning & Research
-- **LLM Fine-Tuning & Optimization**: RLHF (DPO/PPO/GRPO), domain-specific customization
-- **Multi-Agent Frameworks**: LangGraph, LangChain for enterprise-scale reasoning systems
-- **MLOps & Deployment**: Docker, AWS (EC2/S3/ECR), FastAPI for scalable AI systems
-- **RAG Pipelines**: pgvector, SQLAlchemy for retrieval-augmented generation
+## 🌱 Research Areas
+- LLM fine-tuning & optimization (RLHF: DPO/PPO/GRPO)
+- Multi-agent frameworks (LangGraph, LangChain)
+- MLOps deployment (Docker, AWS, FastAPI)
+- RAG pipelines with pgvector
 
-## 👯 Collaboration Interests
-Open to collaborations in:
-- **LLM projects** (fine-tuning, optimization, deployment)
-- **Agentic AI applications** (multi-agent systems, reasoning architectures)
-- **Automotive AI security** (IDS, anomaly detection)
-- **Edge AI deployment** (resource-constrained environments)
+## 👯 Open to Collaborate On
+- LLM projects (fine-tuning, deployment)
+- Agentic AI applications
+- Automotive AI security
+- Edge AI in resource-constrained environments
 
-## 🛠️ Core Technical Skills
+## 🛠️ Tech Stack
+**AI/ML**: PyTorch, Hugging Face, LangGraph, LangChain  
+**Languages**: Python, C++ (Inference), Rust (Basic)  
+**Infrastructure**: AWS, Docker, FastAPI, SQLAlchemy, pgvector  
+**Domains**: Automotive Security (CAN IDS), Edge AI, Multi-Agent Systems
 
-**Agentic AI & LLMs**
-- LangGraph, LangChain, Multi-Agent Systems
-- RAG, RLHF (DPO/PPO/GRPO)
-- Hugging Face (model customization & fine-tuning)
+## 🏆 Highlights
+- **1260x efficiency**: L-CNN for vehicular safety (3.3K params, 99% accuracy)
+- **Zero-shot generalization**: MobileBERT across vehicle types without retraining
+- **5+ publications**: IEEE, ScienceDirect, MDPI
 
-**Automotive Security**
-- CAN/CAN-FD/CAN-XL IDS
-- Information Fusion, Data Generalization
-- Zero-shot temporal learning
-
-**Edge AI**
-- Lightweight CNNs, Model Compression
-- Raspberry Pi, NVIDIA Jetson deployment
-
-**MLOps & Infrastructure**
-- Python, C++ (Model Inference), Rust (Basic)
-- PyTorch, AWS, Docker, FastAPI
-- SQLAlchemy, pgvector
-
-## 🏆 Key Achievements
-- **1260x efficiency gain**: Lightweight L-CNN for vehicular safety & security (3.3K params, 99% accuracy)
-- **Zero-shot generalization**: MobileBERT framework across ICEV/EV/HEV without retraining
-- **Enterprise-scale MoE**: Stratum-MoE agentic system with LangGraph
-- **5+ publications**: IEEE, ScienceDirect, MDPI (IDS, Federated Learning, In-Vehicle Network Safety and Security)
-
-## 📫 Let's Connect
-- 💼 LinkedIn: [linkedin.com/in/arupreza](https://www.linkedin.com/in/arupreza/)
-- 📧 Email: [your-email]
-- 🌐 Portfolio: [your-website] *(if applicable)*
+## 📫 Connect
+LinkedIn: [linkedin.com/in/arupreza](https://www.linkedin.com/in/arupreza/)
 
 ---
 
-**Currently seeking Postdoctoral Research or Senior R&D Engineer positions in:**
-1. Advancing Autonomous Systems through Secure AI
-2. Developing Reasoning-Capable Agentic Architectures for Enterprise Scale
-3. Fine-Tuning Specialized Models & Deploying High-Performance LLMs in Resource-Constrained Environments
-
+**Seeking**: Postdoc/Senior R&D roles in Secure Autonomous Systems, Enterprise Agentic AI, and Edge LLM Deployment
 - 📝 **Publications**:  
   Explore my research articles on [Google Scholar](https://scholar.google.com/citations?user=x54whxoAAAAJ&hl=en) or [ResearchGate](https://www.researchgate.net/profile/Md-Islam-1381).
 
