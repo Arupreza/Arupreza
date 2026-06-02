@@ -140,15 +140,6 @@ Full list (6+ SCI/IEEE papers) on [Google Scholar](https://scholar.google.com/ci
 
 ---
 
-## 📊 GitHub Stats
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Arupreza&show_icons=true&hide_border=true&count_private=true&title_color=1A73E8&icon_color=1A73E8" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Arupreza&layout=compact&hide_border=true&title_color=1A73E8" />
-</p>
-
----
-
 <h3 align="left">🌐 Connect with Me</h3>
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/arupreza)
