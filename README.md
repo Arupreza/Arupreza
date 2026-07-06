@@ -91,15 +91,6 @@ A **LangGraph reflection agent** orchestrating **6 containerized model services*
 - **Two-tier routing:** short sentences → SFT-tuned T5 grammar model (1.8M samples, c4_200m); long/clause-heavy → **DPO-tuned LLaMA** on GPT-generated preference pairs.
 - **Self-validating retry loops** gated by **BERT-CoLA** acceptability scoring (threshold 0.9) — evaluation baked into the agent control flow, not bolted on.
 > `LangGraph` · `Reflection` · `DPO` · `Whisper / NLLB-200` · `Multi-Service`
-
-### 🧠 [Stratum-MoE](https://github.com/Arupreza/Stratum-MoE) — Async Multi-Agent System with MoE Routing
-Router-dispatcher agent classifies user intent and dispatches to specialized sub-agents, with **pgvector**-backed long-term memory. Production-grade async orchestration via **LangGraph + asyncio**.
-> `LangGraph` · `MoE Routing` · `pgvector` · `asyncio`
-
-### 🔎 Agentic RAG + LLM Fine-Tuning &nbsp;·&nbsp; [RAG repo](https://github.com/Arupreza/Agentic-RAG-Tutorial) &nbsp;·&nbsp; [Fine-Tune repo](https://github.com/Arupreza/LLM-Fine-Tune)
-RAG with tool-use, memory, and multi-step reasoning. Fine-tuned **LLaMA & Qwen** via **LoRA/QLoRA** and aligned with **DPO/PPO/GRPO**.
-> `RAG` · `LoRA/QLoRA` · `DPO/PPO/GRPO`
-
 ---
 
 ## 📌 Featured Projects — Production ML & Edge Deployment
