@@ -178,7 +178,7 @@ const avatarCache = new Map();
  * which keeps the original light and shade; on the cream card the dark parts
  * are, which is what a drawing does. Both were rendered before choosing.
  */
-async function avatarGrid(theme, gridN = 40) {
+async function avatarGrid(theme, gridN = cfg.avatar.grid || 48) {
     if (avatarCache.has(theme)) return avatarCache.get(theme);
     const file = join(HERE, cfg.avatar.file);
     let img = sharp(file).flatten({ background: "#ffffff" });
@@ -209,12 +209,12 @@ async function avatarGrid(theme, gridN = 40) {
         const col = i % gridN, row = Math.floor(i / gridN);
         if (v > backdrop) return { col, row, shade: 0 };
         const t = Math.max(0, Math.min(1, (v - lo) / span));
-        // Skin sits in a narrow bright band, so on the cream card the inverted
-        // ink lands almost entirely in the two palest shades and the face goes
-        // ghostly. The gamma lifts those midtones into the visible part of the
-        // ramp; the dark card needs less of it because its ink is not inverted.
+        // Skin occupies a narrow band of the histogram, so without a gamma most
+        // of the face saturates at one shade and the modelling disappears - a
+        // flat bright mask on the dark card, a ghost on the cream one. These
+        // two values were chosen by rendering the face across a range of each.
         const raw = theme === "dark" ? t : 1 - t;
-        const ink = Math.pow(raw, theme === "dark" ? 0.85 : 0.6);
+        const ink = Math.pow(raw, theme === "dark" ? 1.3 : 0.8);
         // Shades 1..6, never 0: a lit forehead on the cream card would take no
         // ink at all and punch a hole through the middle of the face. Shade 0
         // is reserved for the backdrop, so the head keeps a full silhouette.
@@ -229,8 +229,11 @@ async function headerCard(theme) {
     const W = FULL, H = 420;
     const { cells, shades, gridN } = await avatarGrid(theme);
 
-    const cell = 7, gapPx = 1.4, step = cell + gapPx;
-    const ax = 56, ay = (H - gridN * step) / 2 + 6;
+    // The grid keeps the same footprint whatever its resolution, so raising
+    // the cell count buys detail in the face without moving anything else.
+    const BOX = 344;
+    const step = BOX / gridN, cell = step * 0.84;
+    const ax = 56, ay = (H - BOX) / 2 + 6;
     const face = cells
         // Shade 0 is the backdrop and the tones nearest the card: leaving it
         // out is what makes the head read as a head, not a filled rectangle.
