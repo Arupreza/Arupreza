@@ -163,7 +163,21 @@ const iconColour = (slug, theme) => {
 
 const avatarCache = new Map();
 
-/** The photo as a 40x40 grid: one square per pixel, seven accent shades. */
+/**
+ * The photo as a 40x40 grid: one square per pixel, seven accent shades.
+ *
+ * Two things decide whether a face survives being reduced to 1,600 squares.
+ *
+ * The backdrop has to go, or the head is a rectangle. It is found as the
+ * brightest few percent of the image rather than assumed to be white, so a
+ * grey studio background works as well as a cut-out.
+ *
+ * And the ink has to follow the theme. Painting the dark parts of a photo in
+ * a bright accent on a dark card produces a negative - a glowing helmet of
+ * hair around a hollow face. So on the dark card the BRIGHT parts are inked,
+ * which keeps the original light and shade; on the cream card the dark parts
+ * are, which is what a drawing does. Both were rendered before choosing.
+ */
 async function avatarGrid(theme, gridN = 40) {
     if (avatarCache.has(theme)) return avatarCache.get(theme);
     const file = join(HERE, cfg.avatar.file);
@@ -178,11 +192,33 @@ async function avatarGrid(theme, gridN = 40) {
         const o = i * 3;
         lum.push((px[o] * 299 + px[o + 1] * 587 + px[o + 2] * 114) / 1000);
     }
-    const lo = Math.min(...lum), hi = Math.max(...lum);
+    const pct = (xs, p) => {
+        const sorted = [...xs].sort((a, b) => a - b);
+        return sorted[Math.max(0, Math.min(sorted.length - 1, Math.round((p / 100) * (sorted.length - 1))))];
+    };
+
+    const backdrop = pct(lum, 97) - 12;
+    const subject = lum.filter((v) => v <= backdrop);
+    // A face with no backdrop at all (a tight crop) still has to render.
+    const lo = pct(subject.length ? subject : lum, 2);
+    const hi = pct(subject.length ? subject : lum, 98);
+    const span = hi - lo || 1;
+
     const shades = ramp(theme, 7);
     const cells = lum.map((v, i) => {
-        const t = hi === lo ? 0 : (v - lo) / (hi - lo);
-        return { col: i % gridN, row: Math.floor(i / gridN), shade: Math.round((1 - t) * 6) };
+        const col = i % gridN, row = Math.floor(i / gridN);
+        if (v > backdrop) return { col, row, shade: 0 };
+        const t = Math.max(0, Math.min(1, (v - lo) / span));
+        // Skin sits in a narrow bright band, so on the cream card the inverted
+        // ink lands almost entirely in the two palest shades and the face goes
+        // ghostly. The gamma lifts those midtones into the visible part of the
+        // ramp; the dark card needs less of it because its ink is not inverted.
+        const raw = theme === "dark" ? t : 1 - t;
+        const ink = Math.pow(raw, theme === "dark" ? 0.85 : 0.6);
+        // Shades 1..6, never 0: a lit forehead on the cream card would take no
+        // ink at all and punch a hole through the middle of the face. Shade 0
+        // is reserved for the backdrop, so the head keeps a full silhouette.
+        return { col, row, shade: 1 + Math.round(ink * 5) };
     });
     avatarCache.set(theme, { cells, shades, gridN });
     return avatarCache.get(theme);
@@ -196,8 +232,8 @@ async function headerCard(theme) {
     const cell = 7, gapPx = 1.4, step = cell + gapPx;
     const ax = 56, ay = (H - gridN * step) / 2 + 6;
     const face = cells
-        // Shade 0 is the plain background the photo was shot on: leaving it out
-        // is what makes the head read as a head rather than a filled rectangle.
+        // Shade 0 is the backdrop and the tones nearest the card: leaving it
+        // out is what makes the head read as a head, not a filled rectangle.
         .filter((c) => c.shade > 0)
         .map((c) => {
             const d = 0.4 + (c.row / gridN) * 1.5 + (c.col / gridN) * 0.5;

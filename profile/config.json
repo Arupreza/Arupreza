@@ -7,10 +7,10 @@
   "avatar": {
     "file": "avatar.jpg",
     "crop": {
-      "left": 150,
-      "top": 20,
-      "width": 120,
-      "height": 138
+      "left": 175,
+      "top": 55,
+      "width": 470,
+      "height": 470
     },
     "note": "crop is the face box in the source image, in its own pixels. Remove this key to use the whole image."
   },
