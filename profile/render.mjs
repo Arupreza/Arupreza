@@ -318,36 +318,55 @@ ${rows}`,
 
 // -------------------------------------------------------------------- 3. stack
 
+/**
+ * The stack card mirrors the CV's Technical Skills: four named groups, in the
+ * CV's order, each a row of chips that wraps.
+ *
+ * It used to be a grid of 16 logo tiles, which could not represent the CV at
+ * all - most of what is listed there is a technique, not a product, so TRL,
+ * QLoRA, GRPO, AWQ, vLLM, BGE-M3 and RAPTOR have no logo to show. A chip with
+ * an optional logo carries both kinds.
+ */
 async function stackCard(theme) {
     const t = THEMES[theme];
-    const perRow = 8;
-    const tools = cfg.stack.slice(0, 16);
-    const rows = Math.ceil(tools.length / perRow);
-    const pad = 44, gapT = 14;
-    const tileW = Math.floor((FULL - pad * 2 - gapT * (perRow - 1)) / perRow);
-    const tileH = 104;
-    const W = FULL, H = 92 + rows * (tileH + gapT) - gapT + 16;
+    const W = FULL, pad = 44, maxX = W - pad;
+    const chipH = 30, chipGap = 8, rowGap = 9, groupGap = 24;
+    const fsize = 12.5, lsize = 15;
 
-    const tiles = tools.map((tool, i) => {
-        const col = i % perRow, row = Math.floor(i / perRow);
-        const x = pad + col * (tileW + gapT);
-        const y = 80 + row * (tileH + gapT);
-        const colour = iconColour(tool.slug, theme);
-        const size = 34;
-        return `<g>
-  <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${t.grid}" stroke="${t.border}"/>
-  <g transform="translate(${x + (tileW - size) / 2} ${y + 26})">${logo(tool.slug, size, colour)}</g>
-  <text x="${x + tileW / 2}" y="${y + 82}" font-size="12" text-anchor="middle" class="dim">${esc(tool.name)}</text>
-</g>`;
-    }).join("\n");
+    let y = 84;
+    const parts = [];
 
-    const chars = tools.map((x) => x.name).join("") + "Stack";
+    for (const group of cfg.stack) {
+        parts.push(line(pad, y, group.group, { size: 12.5, cls: "dim" }));
+        y += 24;
+
+        let x = pad;
+        for (const item of group.items) {
+            const hasLogo = !!simpleIcons[iconKey(item.slug || "")];
+            const textW = textWidth(item.name, fsize);
+            const w = Math.round(textW + (hasLogo ? lsize + 8 : 0) + 24);
+            if (x + w > maxX) { x = pad; y += chipH + rowGap; }
+
+            const logoX = x + 12;
+            const textX = x + 12 + (hasLogo ? lsize + 8 : 0);
+            parts.push(`<g>
+  <rect x="${x}" y="${y}" width="${w}" height="${chipH}" rx="9" fill="${t.grid}" stroke="${t.border}"/>
+  ${hasLogo ? `<g transform="translate(${logoX} ${y + (chipH - lsize) / 2})">${logo(item.slug, lsize, iconColour(item.slug, theme))}</g>` : ""}
+  <text x="${textX}" y="${y + chipH / 2}" font-size="${fsize}">${esc(item.name)}</text>
+</g>`);
+            x += w + chipGap;
+        }
+        y += chipH + groupGap;
+    }
+
+    const H = y - groupGap + 26;
+    const chars = "Stack" + cfg.stack.map((g) => g.group + g.items.map((i) => i.name).join("")).join("");
     const css = await fontFace(chars);
 
     return card({
         w: W, h: H, theme, css,
-        title: "The tools I build with",
-        body: `${line(pad, 44, "Stack", { size: 18, cls: ""})}\n${tiles}`,
+        title: "Technical skills, by group",
+        body: `${line(pad, 44, "Stack", { size: 18, cls: "" })}\n${parts.join("\n")}`,
     });
 }
 

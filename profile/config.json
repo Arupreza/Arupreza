@@ -34,68 +34,159 @@
   ],
   "stack": [
     {
-      "name": "Python",
-      "slug": "python"
+      "group": "Agentic AI and Retrieval",
+      "items": [
+        {
+          "name": "LangGraph",
+          "slug": "langgraph"
+        },
+        {
+          "name": "Tool calling"
+        },
+        {
+          "name": "Planning loops"
+        },
+        {
+          "name": "Human-in-the-loop"
+        },
+        {
+          "name": "RAG"
+        },
+        {
+          "name": "pgvector HNSW"
+        },
+        {
+          "name": "BGE-M3"
+        },
+        {
+          "name": "RAPTOR"
+        }
+      ]
     },
     {
-      "name": "Rust",
-      "slug": "rust"
+      "group": "LLM Training and Alignment",
+      "items": [
+        {
+          "name": "SFT"
+        },
+        {
+          "name": "PEFT"
+        },
+        {
+          "name": "LoRA"
+        },
+        {
+          "name": "QLoRA"
+        },
+        {
+          "name": "Reward modeling"
+        },
+        {
+          "name": "GRPO"
+        },
+        {
+          "name": "PPO"
+        },
+        {
+          "name": "RLHF"
+        },
+        {
+          "name": "AWQ W4A16"
+        }
+      ]
     },
     {
-      "name": "PyTorch",
-      "slug": "pytorch"
+      "group": "LLMOps and Infrastructure",
+      "items": [
+        {
+          "name": "Python",
+          "slug": "python"
+        },
+        {
+          "name": "PyTorch",
+          "slug": "pytorch"
+        },
+        {
+          "name": "Rust",
+          "slug": "rust"
+        },
+        {
+          "name": "Docker",
+          "slug": "docker"
+        },
+        {
+          "name": "FastAPI",
+          "slug": "fastapi"
+        },
+        {
+          "name": "vLLM"
+        },
+        {
+          "name": "ONNX",
+          "slug": "onnx"
+        },
+        {
+          "name": "PostgreSQL",
+          "slug": "postgresql"
+        },
+        {
+          "name": "W&B",
+          "slug": "weightsandbiases"
+        },
+        {
+          "name": "GCP",
+          "slug": "googlecloud"
+        },
+        {
+          "name": "NVIDIA",
+          "slug": "nvidia"
+        }
+      ]
     },
     {
-      "name": "HuggingFace",
-      "slug": "huggingface"
-    },
-    {
-      "name": "LangGraph",
-      "slug": "langgraph"
-    },
-    {
-      "name": "ONNX",
-      "slug": "onnx"
-    },
-    {
-      "name": "Docker",
-      "slug": "docker"
-    },
-    {
-      "name": "FastAPI",
-      "slug": "fastapi"
-    },
-    {
-      "name": "PostgreSQL",
-      "slug": "postgresql"
-    },
-    {
-      "name": "W&B",
-      "slug": "weightsandbiases"
-    },
-    {
-      "name": "OpenAI",
-      "slug": "openai"
-    },
-    {
-      "name": "NVIDIA",
-      "slug": "nvidia"
-    },
-    {
-      "name": "GCP",
-      "slug": "googlecloud"
-    },
-    {
-      "name": "Raspberry Pi",
-      "slug": "raspberrypi"
-    },
-    {
-      "name": "Linux",
-      "slug": "linux"
-    },
-    {
-      "name": "Git",
-      "slug": "git"
+      "group": "Models and Tools",
+      "items": [
+        {
+          "name": "Qwen"
+        },
+        {
+          "name": "LLaMA"
+        },
+        {
+          "name": "GPT"
+        },
+        {
+          "name": "BERT"
+        },
+        {
+          "name": "MobileBERT"
+        },
+        {
+          "name": "T5"
+        },
+        {
+          "name": "Whisper"
+        },
+        {
+          "name": "ESM-2"
+        },
+        {
+          "name": "XTTS-v2"
+        },
+        {
+          "name": "Transformers",
+          "slug": "huggingface"
+        },
+        {
+          "name": "TRL"
+        },
+        {
+          "name": "BitsAndBytes"
+        },
+        {
+          "name": "LightGBM"
+        }
+      ]
     }
   ],
   "projects": [
