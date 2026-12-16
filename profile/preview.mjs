@@ -2,8 +2,8 @@
 //
 //   node profile/preview.mjs        then open the link it prints
 //
-// It exists because the cards are only ever right in a browser: the animation
-// is CSS inside each SVG, so a still image proves nothing about the loop.
+// It exists because the cards embed their own font and palette, so the only
+// honest check is a browser at the width GitHub actually gives a README.
 import { createServer } from "node:http";
 import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -61,8 +61,7 @@ async function page() {
 <header>
   <h1>Profile cards</h1>
   <p class="note">Each pair is one card: light on the left, dark on the right.
-  The column is 1012px wide, which is what GitHub gives a README. Watch one
-  card for a full loop - it builds, holds, clears and rebuilds.</p>
+  The column is 1012px wide, which is what GitHub gives a README.</p>
 </header>
 ${rows}
 </body></html>`;

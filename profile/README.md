@@ -34,9 +34,11 @@ Node 22 or newer. `sharp` needs it, and the workflow pins the same version.
 
 ## Three constraints worth knowing
 
-**A README image cannot run JavaScript**, so every animation is a CSS keyframe
-inside the SVG, and the font travels inside each card as base64 — nothing is
-fetched from outside.
+**The cards do not move.** Nothing animates, by choice: a profile is read, and
+motion competes with the words. Everything is drawn in its finished state.
+
+**A README image cannot load an outside file**, so the font travels inside each
+card as base64, subset to the characters that card uses.
 
 **An SVG cannot have clickable regions**, which is why each project and each
 link is its own card, wrapped in an `<a>` in the README rather than linked
@@ -47,8 +49,6 @@ sample figures and carry a "Sample data" label until the workflow has run once.
 
 ## If something looks wrong
 
-- *Cards are blank in some preview tool* — it is not running the animation.
-  Real browsers are fine; the resting state is the finished card.
 - *The face is unclear* — crop tighter in `config.json` → `avatar.crop`. A plain,
   light background helps more than resolution does.
 - *The name does not fit* — `headerName` takes up to 8 characters: A–Z, 0–9, `-`

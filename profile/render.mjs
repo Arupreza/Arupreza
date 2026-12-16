@@ -13,7 +13,7 @@ import sharp from "sharp";
 import * as simpleIcons from "simple-icons";
 import {
     THEMES, FULL, HALF, QUARTER, esc, CH, textWidth,
-    fontFace, card, POP_KEYFRAMES, sq, block, line, sampleTag,
+    fontFace, card, sq, block, line, sampleTag,
 } from "./lib/svg.mjs";
 import { layout as pixelLayout, supported as pixelSupported } from "./lib/pixelfont.mjs";
 
@@ -235,10 +235,7 @@ async function headerCard(theme) {
         // Shade 0 is the backdrop and the tones nearest the card: leaving it
         // out is what makes the head read as a head, not a filled rectangle.
         .filter((c) => c.shade > 0)
-        .map((c) => {
-            const d = 0.4 + (c.row / gridN) * 1.5 + (c.col / gridN) * 0.5;
-            return sq(ax + c.col * step, ay + c.row * step, cell, shades[c.shade], d);
-        })
+        .map((c) => sq(ax + c.col * step, ay + c.row * step, cell, shades[c.shade]))
         .join("");
 
     const name = (cfg.headerName || cfg.username).slice(0, 8);
@@ -249,40 +246,24 @@ async function headerCard(theme) {
     const nStep = nSize + 4;
     const ny = ay + 14;
 
-    // The name starts as a random contribution graph and the right squares then
-    // light up: two layers, the noise fading out as the letters come in.
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-    const noise = [];
-    const letters = [];
-    for (const c of grid.cells) {
-        const x = nx + c.col * nStep, y = ny + c.row * nStep;
-        const r = rnd();
-        noise.push(
-            `<rect class="noise rest-hidden" x="${x}" y="${y}" width="${nSize}" height="${nSize}" rx="${(nSize * 0.26).toFixed(1)}" fill="${cfg.accent[theme][r < 0.55 ? 1 : 2]}" style="animation-delay:${(c.col * 0.012).toFixed(3)}s"/>`
-        );
-        if (c.on) {
-            letters.push(
-                `<rect class="letter" x="${x}" y="${y}" width="${nSize}" height="${nSize}" rx="${(nSize * 0.26).toFixed(1)}" fill="${cfg.accent[theme][4]}" style="animation-delay:${(1.1 + c.col * 0.055).toFixed(3)}s"/>`
-            );
-        }
-    }
+    // The name sits on a contribution grid: every cell of the block is drawn,
+    // the empty ones in the palest shade and the letters in the strongest. The
+    // grid is what makes it read as GitHub squares rather than a pixel font.
+    const nameCells = grid.cells
+        .map((c) => sq(nx + c.col * nStep, ny + c.row * nStep, nSize,
+                       cfg.accent[theme][c.on ? 4 : 0]))
+        .join("");
 
     const roleY = ny + grid.rows * nStep + 38;
     const chars = `${cfg.role}${cfg.location}·`;
-    const css = `${await fontFace(chars)}
-${POP_KEYFRAMES}
-@keyframes noiseOut{0%{opacity:0}4%{opacity:.85}22%{opacity:.85}30%{opacity:0}100%{opacity:0}}
-@keyframes letterIn{0%{opacity:0;transform:scale(.4)}2%{opacity:1;transform:scale(1.15)}4%{transform:scale(1)}74%{opacity:1}80%{opacity:0}100%{opacity:0}}
-.noise{animation:noiseOut var(--cycle) ease-out infinite backwards}
-.letter{animation:letterIn var(--cycle) ease-out infinite backwards;transform-box:fill-box;transform-origin:center}`;
+    const css = await fontFace(chars);
 
     return card({
-        w: W, h: H, theme, css, cycle: 13,
+        w: W, h: H, theme, css,
         title: `${cfg.fullName} - ${cfg.role}`,
-        body: `<g>${face}</g><g>${noise.join("")}</g><g>${letters.join("")}</g>
-${line(nx + 2, roleY, cfg.role, { size: 19, cls: "", delay: 2.4 })}
-${line(nx + 2, roleY + 30, cfg.location, { size: 15, delay: 2.7 })}`,
+        body: `<g>${face}</g><g>${nameCells}</g>
+${line(nx + 2, roleY, cfg.role, { size: 19, cls: ""})}
+${line(nx + 2, roleY + 30, cfg.location, { size: 15})}`,
     });
 }
 
@@ -314,27 +295,23 @@ async function aboutCard(theme) {
         date.setMonth(today.getMonth() - i * 3);
         const stamp = date.toISOString().slice(0, 10);
         const hash = fauxHash(`${a.label}${a.text}${stamp}`);
-        const d = 0.6 + i * 0.5;
         const head = i === 0 ? "  (HEAD -> main)" : "";
-        return `${sq(44, y - 9, 18, accent[4], d)}
-${line(78, y, hash, { size: 15, fill: accent[theme === "dark" ? 4 : 3], cls: "", delay: d + 0.08 })}
-${line(78 + textWidth(hash, 15) + 14, y, `(${a.label})${head}`, { size: 15, delay: d + 0.14 })}
-${line(78, y + 24, a.text, { size: 16, cls: "", delay: d + 0.22 })}`;
+        return `${sq(44, y - 9, 18, accent[4])}
+${line(78, y, hash, { size: 15, fill: accent[theme === "dark" ? 4 : 3], cls: ""})}
+${line(78 + textWidth(hash, 15) + 14, y, `(${a.label})${head}`, { size: 15})}
+${line(78, y + 24, a.text, { size: 16, cls: ""})}`;
     }).join("\n");
 
     const branchH = (cfg.about.length - 1) * 64;
     const chars = cfg.about.map((a) => a.label + a.text).join("") +
         "0123456789abcdef()-> HEADmaingitlog--graph";
-    const css = `${await fontFace(chars)}
-${POP_KEYFRAMES}
-@keyframes draw{0%{height:0}6%{height:0}26%{height:var(--h)}74%{height:var(--h)}80%{height:0}100%{height:0}}
-.branch{animation:draw var(--cycle) ease-out infinite backwards}`;
+    const css = await fontFace(chars);
 
     return card({
-        w: W, h: H, theme, css, cycle: 12,
+        w: W, h: H, theme, css,
         title: `About ${cfg.fullName}, written as a git log`,
-        body: `${line(44, 44, "git log --graph --oneline", { size: 15, delay: 0.1 })}
-<rect class="branch" x="51" y="92" width="4" height="${branchH}" rx="2" fill="${accent[3]}" style="--h:${branchH}px;animation-delay:.5s"/>
+        body: `${line(44, 44, "git log --graph --oneline", { size: 15})}
+<rect x="51" y="92" width="4" height="${branchH}" rx="2" fill="${accent[3]}"/>
 ${rows}`,
     });
 }
@@ -355,10 +332,9 @@ async function stackCard(theme) {
         const col = i % perRow, row = Math.floor(i / perRow);
         const x = pad + col * (tileW + gapT);
         const y = 80 + row * (tileH + gapT);
-        const d = 0.5 + i * 0.14;
         const colour = iconColour(tool.slug, theme);
         const size = 34;
-        return `<g class="flip" style="animation-delay:${d.toFixed(2)}s">
+        return `<g>
   <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="14" fill="${t.grid}" stroke="${t.border}"/>
   <g transform="translate(${x + (tileW - size) / 2} ${y + 26})">${logo(tool.slug, size, colour)}</g>
   <text x="${x + tileW / 2}" y="${y + 82}" font-size="12" text-anchor="middle" class="dim">${esc(tool.name)}</text>
@@ -366,22 +342,12 @@ async function stackCard(theme) {
     }).join("\n");
 
     const chars = tools.map((x) => x.name).join("") + "Stack";
-    const css = `${await fontFace(chars)}
-@keyframes flip{
-  0%{opacity:0;transform:rotateY(90deg)}
-  4%{opacity:1;transform:rotateY(0)}
-  74%{opacity:1;transform:rotateY(0)}
-  80%{opacity:0;transform:rotateY(90deg)}
-  100%{opacity:0;transform:rotateY(90deg)}
-}
-@keyframes fade{0%{opacity:0}6%{opacity:1}74%{opacity:1}80%{opacity:0}100%{opacity:0}}
-.fade{animation:fade var(--cycle) ease-out infinite backwards}
-.flip{animation:flip var(--cycle) ease-out infinite backwards;transform-box:fill-box;transform-origin:center}`;
+    const css = await fontFace(chars);
 
     return card({
-        w: W, h: H, theme, css, cycle: 13,
+        w: W, h: H, theme, css,
         title: "The tools I build with",
-        body: `${line(pad, 44, "Stack", { size: 18, cls: "", delay: 0.1 })}\n${tiles}`,
+        body: `${line(pad, 44, "Stack", { size: 18, cls: ""})}\n${tiles}`,
     });
 }
 
@@ -413,17 +379,17 @@ async function statsCard(theme) {
         }).join("");
         const topY = baseY - blocks * (bh + 3) - 16;
         return `${stack}
-${line(x + colW / 2, topY, String(value), { size: 17, cls: "", delay: 0.9 + i * 0.22, anchor: "middle" })}
-${line(x + colW / 2, baseY + 22, label, { size: 12, delay: 0.6 + i * 0.22, anchor: "middle" })}`;
+${line(x + colW / 2, topY, String(value), { size: 17, cls: "", anchor: "middle" })}
+${line(x + colW / 2, baseY + 22, label, { size: 12, anchor: "middle" })}`;
     }).join("\n");
 
     const chars = items.map(([l, v]) => l + v).join("") + "Statslast 12 months";
-    const css = `${await fontFace(chars)}\n${POP_KEYFRAMES}`;
+    const css = `${await fontFace(chars)}\n`;
     return card({
-        w: W, h: H, theme, css, cycle: 12,
+        w: W, h: H, theme, css,
         title: "Commits, pull requests, issues, stars and repositories",
-        body: `${line(40, 42, "Stats", { size: 18, cls: "", delay: 0.1 })}
-${line(40, 64, "last 12 months", { size: 12, delay: 0.2 })}
+        body: `${line(40, 42, "Stats", { size: 18, cls: ""})}
+${line(40, 64, "last 12 months", { size: 12})}
 ${towers}
 ${IS_SAMPLE ? sampleTag(W, theme) : ""}`,
     });
@@ -459,16 +425,16 @@ async function languagesCard(theme) {
     const key = legend.map((l, i) => {
         const y = gy + 14 + i * 30;
         return `${sq(lx, y - 7, 14, shades[i], 0.9 + i * 0.1)}
-${line(lx + 24, y, `${l.name.slice(0, 16)} ${l.pct.toFixed(1)}%`, { size: 13, delay: 1 + i * 0.1 })}`;
+${line(lx + 24, y, `${l.name.slice(0, 16)} ${l.pct.toFixed(1)}%`, { size: 13})}`;
     }).join("\n");
 
     const chars = legend.map((l) => l.name).join("") + "0123456789.% Languagesone square = 1Other";
-    const css = `${await fontFace(chars)}\n${POP_KEYFRAMES}`;
+    const css = `${await fontFace(chars)}\n`;
     return card({
-        w: W, h: H, theme, css, cycle: 12,
+        w: W, h: H, theme, css,
         title: "Share of code by language",
-        body: `${line(40, 42, "Languages", { size: 18, cls: "", delay: 0.1 })}
-${line(40, 64, "one square = 1%", { size: 12, delay: 0.2 })}
+        body: `${line(40, 42, "Languages", { size: 18, cls: ""})}
+${line(40, 64, "one square = 1%", { size: 12})}
 ${grid}
 ${key}
 ${IS_SAMPLE ? sampleTag(W, theme) : ""}`,
@@ -507,13 +473,9 @@ async function streakCard(theme) {
         if (!d) return "";
         const inRun = i - lead >= bestStart && i - lead <= bestEnd;
         const fill = level(theme, d.contributionCount);
-        if (!inRun) {
-            return `<rect class="fade" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" style="animation-delay:${(0.3 + col * 0.016).toFixed(3)}s"/>`;
-        }
-        // The streak lights a day at a time, after the rest of the year is up.
-        const d2 = 3.0 + (i - lead - bestStart) * (3.6 / Math.max(1, bestLen));
-        return `<rect class="fade" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${accent[1]}" style="animation-delay:${(0.3 + col * 0.016).toFixed(3)}s"/>
-<rect class="burn" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${accent[4]}" style="animation-delay:${d2.toFixed(2)}s"/>`;
+        // A day inside the longest run is drawn in the strongest accent
+        // whatever its own count, so the run reads as one unbroken band.
+        return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${inRun ? accent[4] : fill}"/>`;
     }).join("");
 
     const fmt = (s) => (s ? new Date(s).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "-");
@@ -525,22 +487,18 @@ async function streakCard(theme) {
     ];
     const panel = facts.map(([big, small], i) => {
         const y = gy + 22 + i * 62;
-        return `${line(px, y, big, { size: 25, cls: "", delay: 3.4 + i * 0.25 })}
-${line(px, y + 24, small, { size: 12, delay: 3.5 + i * 0.25 })}`;
+        return `${line(px, y, big, { size: 25, cls: ""})}
+${line(px, y + 24, small, { size: 12})}`;
     }).join("\n");
 
     const chars = facts.map(([a, b]) => a + b).join("") + "Streak0123456789 -JanFebMarAprMayJunJulAugSepOctNovDec";
-    const css = `${await fontFace(chars)}
-@keyframes fade{0%{opacity:0}6%{opacity:1}74%{opacity:1}80%{opacity:0}100%{opacity:0}}
-@keyframes burn{0%{opacity:0}2%{opacity:1}60%{opacity:1}66%{opacity:0}100%{opacity:0}}
-.fade{animation:fade var(--cycle) ease-out infinite backwards}
-.burn{animation:burn var(--cycle) ease-out infinite backwards}`;
+    const css = await fontFace(chars);
 
     return card({
-        w: W, h: H, theme, css, cycle: 14,
+        w: W, h: H, theme, css,
         title: "A year of contributions, with the longest streak lit",
-        body: `${line(44, 44, "Streak", { size: 18, cls: "", delay: 0.1 })}
-${line(44, 66, "one square = one day", { size: 12, delay: 0.2 })}
+        body: `${line(44, 44, "Streak", { size: 18, cls: ""})}
+${line(44, 66, "one square = one day", { size: 12})}
 ${cells}
 ${panel}
 ${IS_SAMPLE ? sampleTag(W, theme) : ""}`,
@@ -554,12 +512,12 @@ async function projectsHeadingCard(theme) {
     const W = FULL, H = 92;
     const dots = Array.from({ length: 24 }, (_, i) =>
         sq(FULL - 60 - i * 14, 38, 10, accent[1 + (i % 4)], 0.3 + i * 0.05)).join("");
-    const css = `${await fontFace("Projectsfour I would show you first")}\n${POP_KEYFRAMES}`;
+    const css = `${await fontFace("Projectsfour I would show you first")}\n`;
     return card({
-        w: W, h: H, theme, css, cycle: 12,
+        w: W, h: H, theme, css,
         title: "Projects",
-        body: `${line(44, 40, "Projects", { size: 18, cls: "", delay: 0.1 })}
-${line(44, 64, "the four I would show you first", { size: 12, delay: 0.2 })}
+        body: `${line(44, 40, "Projects", { size: 18, cls: ""})}
+${line(44, 64, "the four I would show you first", { size: 12})}
 ${dots}`,
     });
 }
@@ -588,7 +546,7 @@ async function projectCard(theme, p, i) {
     let tx = 40;
     const tagEls = tags.map((tag, k) => {
         const w = textWidth(tag, 11) + 22;
-        const el = `<g class="fade" style="animation-delay:${(1.1 + k * 0.12).toFixed(2)}s">
+        const el = `<g>
   <rect x="${tx}" y="${H - 54}" width="${w}" height="24" rx="12" fill="${t.grid}" stroke="${t.border}"/>
   <text x="${tx + w / 2}" y="${H - 42}" font-size="11" text-anchor="middle" class="dim">${esc(tag)}</text></g>`;
         tx += w + 8;
@@ -599,15 +557,15 @@ async function projectCard(theme, p, i) {
         sq(W - 48 - k * 14, 36, 10, accent[4 - (k % 4)], 0.3 + k * 0.07)).join("");
 
     const chars = p.name + p.blurb + p.language + tags.join("") + "-> ";
-    const css = `${await fontFace(chars)}\n${POP_KEYFRAMES}`;
+    const css = `${await fontFace(chars)}\n`;
     return card({
-        w: W, h: H, theme, css, cycle: 12,
+        w: W, h: H, theme, css,
         title: `${p.name}: ${p.blurb}`,
         body: `${squares}
-${line(40, 46, p.name, { size: 21, cls: "", delay: 0.3 })}
-${body.map((l, k) => line(40, 86 + k * 22, l, { size: 13, delay: 0.6 + k * 0.12 })).join("\n")}
-<circle class="fade" cx="46" cy="${H - 70}" r="5" fill="${accent[4]}" style="animation-delay:1s"/>
-${line(58, H - 70, p.language, { size: 12, delay: 1.05 })}
+${line(40, 46, p.name, { size: 21, cls: ""})}
+${body.map((l, k) => line(40, 86 + k * 22, l, { size: 13})).join("\n")}
+<circle cx="46" cy="${H - 70}" r="5" fill="${accent[4]}"/>
+${line(58, H - 70, p.language, { size: 12 })}
 ${tagEls}`,
     });
 }
@@ -619,13 +577,11 @@ async function linkCard(theme, l, i) {
     const W = QUARTER, H = 76;
     const size = 22;
     const colour = iconColour(l.slug, theme);
-    const css = `${await fontFace(l.label)}
-@keyframes fade{0%{opacity:0}8%{opacity:1}74%{opacity:1}80%{opacity:0}100%{opacity:0}}
-.fade{animation:fade var(--cycle) ease-out infinite backwards}`;
+    const css = await fontFace(l.label);
     return card({
-        w: W, h: H, theme, css, cycle: 12,
+        w: W, h: H, theme, css,
         title: l.label,
-        body: `<g class="fade" style="animation-delay:${(0.3 + i * 0.15).toFixed(2)}s">
+        body: `<g>
   <g transform="translate(${W / 2 - textWidth(l.label, 15) / 2 - size - 10} ${H / 2 - size / 2})">${logo(l.slug, size, colour)}</g>
   <text x="${W / 2 + size / 2 - 2}" y="${H / 2}" font-size="15" text-anchor="middle">${esc(l.label)}</text>
 </g>`,
@@ -641,13 +597,13 @@ async function footerCard(theme) {
     const gx = (W - totalW) / 2;
     const bar = Array.from({ length: n }, (_, i) =>
         sq(gx + i * (cell + gapF), 62, cell, accent[1 + (i % 3)], 0.8 + i * 0.055)).join("");
-    const css = `${await fontFace("git push origin mainEverythingup-to-date.$ ")}\n${POP_KEYFRAMES}`;
+    const css = `${await fontFace("git push origin mainEverythingup-to-date.$ ")}\n`;
     return card({
-        w: W, h: H, theme, css, cycle: 12,
+        w: W, h: H, theme, css,
         title: "git push origin main - Everything up-to-date",
-        body: `${line(W / 2, 36, "$ git push origin main", { size: 15, cls: "", delay: 0.2, anchor: "middle" })}
+        body: `${line(W / 2, 36, "$ git push origin main", { size: 15, cls: "", anchor: "middle" })}
 ${bar}
-${line(W / 2, 104, "Everything up-to-date.", { size: 13, delay: 4.2, anchor: "middle" })}`,
+${line(W / 2, 104, "Everything up-to-date.", { size: 13, anchor: "middle" })}`,
     });
 }
 
