@@ -1,0 +1,20 @@
+{
+  "name": "arupreza-profile-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs",
+    "preview": "node profile/preview.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "sharp": "0.35.6",
+    "simple-icons": "13.21.0",
+    "subset-font": "2.3.0"
+  }
+}

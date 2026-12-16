@@ -1,0 +1,182 @@
+{
+  "username": "Arupreza",
+  "headerName": "REZANUR",
+  "fullName": "Md Rezanur Islam",
+  "role": "Applied AI Engineer  \u00b7  LLM & Agentic Systems in Production",
+  "location": "Busan, South Korea",
+  "avatar": {
+    "file": "avatar.jpg",
+    "crop": {
+      "left": 150,
+      "top": 20,
+      "width": 120,
+      "height": 138
+    },
+    "note": "crop is the face box in the source image, in its own pixels. Remove this key to use the whole image."
+  },
+  "about": [
+    {
+      "label": "building now",
+      "text": "A retrieval engine over 52k embeddings: 66ms to 0.54ms by fixing the index, not the hardware"
+    },
+    {
+      "label": "shipping",
+      "text": "Agentic pipelines that route, reflect and self-validate before they answer"
+    },
+    {
+      "label": "deployed",
+      "text": "A 3.3K-parameter model on a Raspberry Pi 4: 99% accuracy at 20ms, no cloud in the loop"
+    },
+    {
+      "label": "measured",
+      "text": "Every number on this profile came from a benchmark, not an estimate"
+    }
+  ],
+  "stack": [
+    {
+      "name": "Python",
+      "slug": "python"
+    },
+    {
+      "name": "C++",
+      "slug": "cplusplus"
+    },
+    {
+      "name": "PyTorch",
+      "slug": "pytorch"
+    },
+    {
+      "name": "HuggingFace",
+      "slug": "huggingface"
+    },
+    {
+      "name": "LangChain",
+      "slug": "langchain"
+    },
+    {
+      "name": "LangGraph",
+      "slug": "langgraph"
+    },
+    {
+      "name": "OpenAI",
+      "slug": "openai"
+    },
+    {
+      "name": "Anthropic",
+      "slug": "anthropic"
+    },
+    {
+      "name": "Ollama",
+      "slug": "ollama"
+    },
+    {
+      "name": "PostgreSQL",
+      "slug": "postgresql"
+    },
+    {
+      "name": "Docker",
+      "slug": "docker"
+    },
+    {
+      "name": "FastAPI",
+      "slug": "fastapi"
+    },
+    {
+      "name": "GCP",
+      "slug": "googlecloud"
+    },
+    {
+      "name": "NVIDIA",
+      "slug": "nvidia"
+    },
+    {
+      "name": "Linux",
+      "slug": "linux"
+    },
+    {
+      "name": "Git",
+      "slug": "git"
+    }
+  ],
+  "projects": [
+    {
+      "name": "PRISM-RAG",
+      "link": "https://github.com/Arupreza/PRISM-RAG",
+      "blurb": "Tree-guided RAG over a 2.5M-document, four-domain corpus. One pgvector HNSW index serves every level.",
+      "language": "Python",
+      "tags": [
+        "RAPTOR",
+        "pgvector",
+        "vLLM"
+      ]
+    },
+    {
+      "name": "UISS",
+      "link": "https://github.com/Arupreza/UISS",
+      "blurb": "3.3K parameters on a Raspberry Pi 4: 99% accuracy at 20 ms, no cloud. Validated on 22 drivers.",
+      "language": "Jupyter",
+      "tags": [
+        "Edge AI",
+        "CAN IDS"
+      ]
+    },
+    {
+      "name": "UIDS-II",
+      "link": "https://github.com/Arupreza/UIDS-II",
+      "blurb": "Zero-shot intrusion detection on any vehicle, no retraining and no DBC file. 92-95% F1 across labs.",
+      "language": "Jupyter",
+      "tags": [
+        "Zero-Shot",
+        "CAN-FD"
+      ]
+    },
+    {
+      "name": "Agentic-RAG-Tutorial",
+      "link": "https://github.com/Arupreza/Agentic-RAG-Tutorial",
+      "blurb": "The agentic retrieval patterns worth keeping - routing, reflection and self-validation - as runnable code.",
+      "language": "Python",
+      "tags": [
+        "LangGraph",
+        "Teaching"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "slug": "github",
+      "url": "https://github.com/Arupreza"
+    },
+    {
+      "label": "LinkedIn",
+      "slug": "linkedin",
+      "url": "https://linkedin.com/in/arupreza"
+    },
+    {
+      "label": "Scholar",
+      "slug": "googlescholar",
+      "url": "https://scholar.google.com/citations?user=x54whxoAAAAJ&hl=en"
+    },
+    {
+      "label": "Email",
+      "slug": "email",
+      "url": "mailto:arupreza@sch.ac.kr"
+    }
+  ],
+  "accent": {
+    "light": [
+      "#F1E2DD",
+      "#F7C6BF",
+      "#F08A80",
+      "#E1141A",
+      "#9A0B10"
+    ],
+    "dark": [
+      "#24100F",
+      "#5A0D12",
+      "#9A1218",
+      "#E1141A",
+      "#FF5A5E"
+    ]
+  }
+}

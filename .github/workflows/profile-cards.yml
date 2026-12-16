@@ -1,0 +1,61 @@
+name: Profile cards
+
+# Redraws the cards with today's numbers. Three triggers: once a day, by hand
+# from the Actions tab, and whenever the inputs change - but never when only
+# the generated cards change, or the workflow would answer its own commit.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - ".github/workflows/profile-cards.yml"
+      - "package.json"
+      - "package-lock.json"
+      - "!profile/cards/**"
+
+# The built-in token only needs to read public data and push the redrawn cards.
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      # ci, not install: it installs exactly the pinned lockfile, so a card
+      # never changes because a dependency published a new patch overnight.
+      - run: npm ci
+
+      - name: Fetch the numbers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node profile/fetch.mjs
+
+      - name: Draw the cards
+        run: node profile/render.mjs
+
+      - name: Commit only if something changed
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/cards README.md
+          if git diff --cached --quiet; then
+            echo "Cards are unchanged; nothing to commit."
+            exit 0
+          fi
+          git commit -m "Profile cards: today's numbers"
+          git push
