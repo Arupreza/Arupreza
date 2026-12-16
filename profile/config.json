@@ -38,8 +38,8 @@
       "slug": "python"
     },
     {
-      "name": "C++",
-      "slug": "cplusplus"
+      "name": "Rust",
+      "slug": "rust"
     },
     {
       "name": "PyTorch",
