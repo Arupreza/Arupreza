@@ -56,25 +56,25 @@
 <a href="https://github.com/Arupreza/PRISM-RAG"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-prism-rag-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-prism-rag-light.svg">
-  <img alt="PRISM-RAG: Tree-guided RAG over a 2.5M-document, four-domain corpus. One pgvector HNSW index serves every level." src="profile/cards/project-prism-rag-light.svg" width="49%">
+  <img alt="PRISM-RAG: Answers questions over private PDF collections with citations, from a four-level RAPTOR tree held in one pgvector HNSW index." src="profile/cards/project-prism-rag-light.svg" width="49%">
 </picture></a>
-<a href="https://github.com/Arupreza/UISS"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-uiss-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-uiss-light.svg">
-  <img alt="UISS: 3.3K parameters on a Raspberry Pi 4: 99% accuracy at 20 ms, no cloud. Validated on 22 drivers." src="profile/cards/project-uiss-light.svg" width="49%">
+<a href="https://github.com/Arupreza/UIDS-II"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-uids-ii-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-uids-ii-light.svg">
+  <img alt="UIDS-II: Trained on one vehicle's CAN traffic, detects attacks on unseen vehicles with no retraining and no DBC files. Cross-vehicle F1 0.88 to 0.99." src="profile/cards/project-uids-ii-light.svg" width="49%">
 </picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Arupreza/UIDS-II"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-uids-ii-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-uids-ii-light.svg">
-  <img alt="UIDS-II: Zero-shot intrusion detection on any vehicle, no retraining and no DBC file. 92-95% F1 across labs." src="profile/cards/project-uids-ii-light.svg" width="49%">
+<a href="https://github.com/SCH-LISA/AccentFlow"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-accentflow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-accentflow-light.svg">
+  <img alt="AccentFlow: Turns a non-native speaker's video into corrected speech in their own voice, cloned from a five-second reference clip." src="profile/cards/project-accentflow-light.svg" width="49%">
 </picture></a>
-<a href="https://github.com/Arupreza/Agentic-RAG-Tutorial"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-agentic-rag-tutorial-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-agentic-rag-tutorial-light.svg">
-  <img alt="Agentic-RAG-Tutorial: The agentic retrieval patterns worth keeping - routing, reflection and self-validation - as runnable code." src="profile/cards/project-agentic-rag-tutorial-light.svg" width="49%">
+<a href="https://github.com/Arupreza/UISS"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-uiss-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-uiss-light.svg">
+  <img alt="UISS: Aggressive driving and six CAN attacks in one 3,300-parameter CNN: 98.7 to 99.5 percent, at 43 ms on a Raspberry Pi 4." src="profile/cards/project-uiss-light.svg" width="49%">
 </picture></a>
 </p>
 

@@ -50,28 +50,12 @@
       "slug": "huggingface"
     },
     {
-      "name": "LangChain",
-      "slug": "langchain"
-    },
-    {
       "name": "LangGraph",
       "slug": "langgraph"
     },
     {
-      "name": "OpenAI",
-      "slug": "openai"
-    },
-    {
-      "name": "Anthropic",
-      "slug": "anthropic"
-    },
-    {
-      "name": "Ollama",
-      "slug": "ollama"
-    },
-    {
-      "name": "PostgreSQL",
-      "slug": "postgresql"
+      "name": "ONNX",
+      "slug": "onnx"
     },
     {
       "name": "Docker",
@@ -82,12 +66,28 @@
       "slug": "fastapi"
     },
     {
-      "name": "GCP",
-      "slug": "googlecloud"
+      "name": "PostgreSQL",
+      "slug": "postgresql"
+    },
+    {
+      "name": "W&B",
+      "slug": "weightsandbiases"
+    },
+    {
+      "name": "OpenAI",
+      "slug": "openai"
     },
     {
       "name": "NVIDIA",
       "slug": "nvidia"
+    },
+    {
+      "name": "GCP",
+      "slug": "googlecloud"
+    },
+    {
+      "name": "Raspberry Pi",
+      "slug": "raspberrypi"
     },
     {
       "name": "Linux",
@@ -102,42 +102,44 @@
     {
       "name": "PRISM-RAG",
       "link": "https://github.com/Arupreza/PRISM-RAG",
-      "blurb": "Tree-guided RAG over a 2.5M-document, four-domain corpus. One pgvector HNSW index serves every level.",
+      "blurb": "Answers questions over private PDF collections with citations, from a four-level RAPTOR tree held in one pgvector HNSW index.",
       "language": "Python",
       "tags": [
         "RAPTOR",
         "pgvector",
-        "vLLM"
-      ]
-    },
-    {
-      "name": "UISS",
-      "link": "https://github.com/Arupreza/UISS",
-      "blurb": "3.3K parameters on a Raspberry Pi 4: 99% accuracy at 20 ms, no cloud. Validated on 22 drivers.",
-      "language": "Jupyter",
-      "tags": [
-        "Edge AI",
-        "CAN IDS"
+        "GRPO"
       ]
     },
     {
       "name": "UIDS-II",
       "link": "https://github.com/Arupreza/UIDS-II",
-      "blurb": "Zero-shot intrusion detection on any vehicle, no retraining and no DBC file. 92-95% F1 across labs.",
+      "blurb": "Trained on one vehicle's CAN traffic, detects attacks on unseen vehicles with no retraining and no DBC files. Cross-vehicle F1 0.88 to 0.99.",
       "language": "Jupyter",
       "tags": [
         "Zero-Shot",
-        "CAN-FD"
+        "MobileBERT",
+        "ONNX"
       ]
     },
     {
-      "name": "Agentic-RAG-Tutorial",
-      "link": "https://github.com/Arupreza/Agentic-RAG-Tutorial",
-      "blurb": "The agentic retrieval patterns worth keeping - routing, reflection and self-validation - as runnable code.",
+      "name": "AccentFlow",
+      "link": "https://github.com/SCH-LISA/AccentFlow",
+      "blurb": "Turns a non-native speaker's video into corrected speech in their own voice, cloned from a five-second reference clip.",
       "language": "Python",
       "tags": [
-        "LangGraph",
-        "Teaching"
+        "Whisper",
+        "XTTS-v2",
+        "T5"
+      ]
+    },
+    {
+      "name": "UISS",
+      "link": "https://github.com/Arupreza/UISS",
+      "blurb": "Aggressive driving and six CAN attacks in one 3,300-parameter CNN: 98.7 to 99.5 percent, at 43 ms on a Raspberry Pi 4.",
+      "language": "Jupyter",
+      "tags": [
+        "Edge AI",
+        "112 KB model"
       ]
     }
   ],
