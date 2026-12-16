@@ -13,7 +13,7 @@
       "height": 560
     },
     "note": "crop is the face box in the source image, in its own pixels; it should hold the whole head with a little margin. grid is how many squares across.",
-    "grid": 48
+    "grid": 64
   },
   "about": [
     {
